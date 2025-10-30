@@ -1,0 +1,303 @@
+/* GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    /* Use 'sans-serif' as a fallback if the external font doesn't load */
+    font-family: Assistant, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif, sans-serif;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    /* Crucial for preventing layout overflow */
+}
+
+
+
+/* MYNTRA LOGO */
+/* Targeting the div with class 'myntra' and the img inside it */
+.myntra img {
+    height: 50px;
+    /* Slightly larger size for the logo */
+    margin-right: 15px;
+    /* Space between logo and navigation links */
+}
+
+/* HEADER LAYOUT */
+header {
+    display: flex;
+    align-items: center;
+    height: 80px;
+    padding: 0 15px;
+
+    /* 1. Make the header sticky */
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: white;
+    /* Crucial to cover content when sticky */
+    z-index: 1000;
+    /* Ensures it stays on top of other content */
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    height: 80px;
+    flex-grow: 1;
+    /* Allows the nav to take up all available horizontal space */
+    justify-content: space-between;
+    /* Distributes space between major elements (links, search, icons) */
+}
+
+/* NAVIGATION LINKS (MEN, WOMEN, etc.) */
+/* Target the divs inside nav that contain the links */
+nav>div:not(.search):not(.iconss) {
+    /* Ensures the links themselves don't consume excessive width */
+    padding: 0 8px;
+}
+
+/* The <a> elements (links) */
+nav a {
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgb(40, 44, 63);
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+    /* Prevents text from wrapping */
+}
+
+nav div a sup {
+    color: red;
+}
+
+/* SEARCH BAR CONTAINER */
+/* Targeting the div with class 'search' */
+.search {
+    display: flex;
+    align-items: center;
+    /* Reduces the max width so the icons have space */
+    max-width: 400px;
+    flex-grow: 1;
+    /* Allows it to shrink and grow */
+    margin: 0 20px;
+    height: 40px;
+    background: #f5f5f6;
+    border-radius: 4px;
+}
+
+/* SEARCH ICON */
+.search .material-symbols-outlined {
+    padding: 8px 10px;
+    color: #696e79;
+    font-size: 20px;
+}
+
+/* SEARCH INPUT FIELD */
+.search input {
+    /* Overriding previous generic 'nav input' styles */
+    min-width: 150px;
+    /* Allows it to shrink more than 300px */
+    flex-grow: 1;
+    height: 40px;
+    /* Match container height */
+    padding: 8px 10px;
+    margin: 0;
+    line-height: 24px;
+    color: #696e79;
+    background: #f5f5f6;
+    border: none;
+    outline: 0;
+    border-radius: 0 4px 4px 0;
+}
+
+main {
+    margin-top: 82px;
+}
+
+/* ICONS GROUP (Profile, Wishlist, Bag) */
+/* The icons are structured correctly in your HTML (as siblings within nav) */
+/* .iconss is the container for the image and the text */
+.iconss {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Centers image and text horizontally */
+    padding: 0 10px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 12px;
+    color: #282c3f;
+    font-weight: 700;
+}
+
+/* Styling the image/SVG inside the .iconss container */
+.iconss img,
+.iconss svg {
+    /* Use a fixed size for consistent icons */
+    width: 20px;
+    height: 20px;
+    margin-bottom: 5px;
+    z-index: 100;
+}
+
+/* Styling the text label below the icon */
+.iconss div {
+    /* Corrects the generic 'nav div' style which was overwriting alignment */
+    justify-content: center;
+}
+
+/* Cleanup for unused/incorrect selectors */
+/* The 'nav img' selector was too generic and could affect the logo. */
+/* The 'iconss' tag selector was wrong. The corrected selector is '.iconss' */
+/* The 'myntra img' tag selector was wrong. The corrected selector is '.myntra img' */
+/* The 'search input' tag selector was wrong. The corrected selector is '.search input' */
+
+.first {
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    margin-left: 32px;
+    margin-top: 15px;
+}
+
+.first img {
+    height: 88.438px;
+    width: 1132px;
+}
+
+.second {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+}
+
+.container {
+    margin-top: 5px;
+    display: flex;
+    width: 90vw;
+    height: 340px;
+}
+
+.third {
+    display: flex;
+    width: 100vw;
+    align-items: center;
+    justify-content: center;
+}
+
+.ndcontainer {
+    display: flex;
+    width: 90vw;
+    align-items: center;
+    justify-content: center;
+}
+
+.fourth {
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fourth img {
+    height: 118px;
+    width: 1132px;
+}
+
+.fifth img {
+    height: 289px;
+}
+
+/* WRAPPER FOR THE SCROLLING STRIP (New CSS Class) */
+/* This will contain the scrollable area and center it on the page */
+/* New Wrapper to Center the Content (Similar to your .first, .fourth structure) */
+.section-wrapper {
+    width: 93vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 12px;
+    margin-left: 32px;
+}
+
+/* This div defines the exact visible area (5 images + 4 margins) */
+.six-visible-area {
+    /* (5 * 223px) + (4 * 15px) = 1175px */
+    width: 1175px;
+    height: 300px;
+    overflow: hidden;
+    /* **Crucial:** Hides images outside the 5-image view */
+    margin: 12px 0;
+}
+
+/* This is the inner container that holds ALL 10 images and moves */
+.six {
+    display: flex;
+    align-items: center;
+    /* Total width of the container for 10 images: 2365px */
+    /* (10 * 223px) + (9 * 15px) = 2365px */
+    min-width: 2365px;
+    transition: transform 0.5s ease-in-out;
+    /* Reset existing margin-top */
+    margin-top: 0;
+}
+
+.six img {
+    height: 281px;
+    width: 223px;
+    flex-shrink: 0;
+    margin-right: 15px;
+}
+
+.seventh {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.seventh img {
+    width: 1132px;
+    height: 94px;
+}
+
+.eight {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.eight img {
+    width: 223px;
+    height: 293px;
+}
+
+.ninth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.ninth img {
+    width: 1132px;
+    height: 94px;
+}
+
+.tenth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.ph{	
+    width: 189px;
+    height: 246px;
+}
+
+.uni{
+width:226px;
+height: 246px;
+}
